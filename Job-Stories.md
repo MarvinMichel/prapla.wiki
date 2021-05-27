@@ -2,7 +2,7 @@
 2. Wanneer ik op de app kom wil ik de juiste oefening kunnen starten zodat ik kan beginnen met oefenen. **(M)**
 3. Wanneer ik PraPla gebruik wil ik mijn app kunnen personaliseren zodat ik het leuk kan houden voor mezelf **(C)**
 4. Wanneer ik een woord zie wil ik een afbeelding zien zodat het duidelijk is waar het woord om draait. **(M)**
-5. **Wanneer ik bezig ben met een oefening op PraPla, wil ik horen hoe het woord uitgesproken moet worden, zodat ik het woord zelf goed kan uitspreken. (M)**
+5. Wanneer ik bezig ben met een oefening op PraPla, wil ik horen hoe het woord uitgesproken moet worden, zodat ik het woord zelf goed kan uitspreken. (M)
 6. Wanneer ik een woord goed heb uitgesproken, wil ik dat weten, zodat ik door kan gaan met een nieuw woord. **(M)**
 7. Wanneer ik een woord goed heb uitgesproken wil ik weten hoeveel woorden ik nog moet zodat ik gemotiveerd word om door te gaan. **(S)**
 8. Wanneer ik een woord goed heb uitgesproken, wil ik positieve feedback krijgen, zodat ik gemotiveerd blijf. **(S)**

@@ -21,27 +21,29 @@ De Mozilla Web Speech API werkt (nog) niet goed in het Nederlands. De Nederlands
 ### Requirements-list (MoSCoW)
 
 - **Must Haves:**
-- [x]  Onderzoeksrapport over de resultaten en privacy van Mozilla Web Speech API
-- [x]  Een Nederlandstalige versie van de huidige Phase Matcher
-- [ ]  Een connectie met een externe dataset van woorden
+- [x] Onderzoeksrapport over de resultaten en privacy van Mozilla Web Speech API
+- [x] Een Nederlandstalige versie van de huidige Phase Matcher
+- [ ] Een connectie met een externe dataset van woorden
+- [ ] Feedback wanneer de gebruiker moet praten/luisteren
 
 ---
 
 - **Should Haves:**
-- [ ]  Afbeeldingen bij de woordjes
-- [ ]  Een CMS om woorden en afbeeldingen te beheren
+- [ ] Afbeeldingen bij de woordjes
+- [ ] Een CMS om woorden en afbeeldingen te beheren
 
 ---
 
 - **Could Haves:**
-- [ ]  Een demo voor Mozilla
-- [ ]  Vier verschillende categorieën van oefeningen
+- [ ] Een demo voor Mozilla
+- [ ] Vier verschillende categorieën van oefeningen
 
 ---
 
 - **Would Haves:**
-- [ ]  Nieuwe vormgeving voor de interface van het kind
-- [ ]  Een alternatief voor de knop voor spraakherkenning
+- [ ] Nieuwe vormgeving voor de interface van het kind
+- [ ] Een alternatief voor de knop voor spraakherkenning
+- [ ] Spraak animatie op basis van een speech equalizer
 
 # Planning
 

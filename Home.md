@@ -14,3 +14,4 @@
 6. ### [Databases](https://github.com/MarvinMichel/prapla/wiki/Databases)
     - **[Firebase](https://github.com/MarvinMichel/prapla/wiki/Databases#firebase)**
     - **[MongoDB](https://github.com/MarvinMichel/prapla/wiki/Databases#mongodb)**
+7. ### [Design beargumentatie](https://github.com/MarvinMichel/prapla/wiki/Design-beargumentatie)

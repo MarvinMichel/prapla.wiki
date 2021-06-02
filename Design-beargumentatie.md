@@ -11,7 +11,7 @@ Verder geven verschillende kleuren een verschillende categorie oefening aan. Qua
 ## Feedback
 Bij het design hebben we ook een focus gelegd op de feedback. Om aan te duiden dat de app naar jouw stem aan het luisteren blijft de spreek knop ingedrukt, veranderd het icoon naar een oor en toont de app een animatie rond de knop die aanduid dat hij luistert (rechter scherm). Verder krijg je ook feedback door de verandering van de kleuren in het scherm (groen is goed, rood is fout), en de stem zegt je ook wat er goed of fout gezegd werd.
 
-<img width="800px" src="https://user-images.githubusercontent.com/59770136/120481165-235eae00-c3b0-11eb-9158-b706b4835864.png"></img>
+<img width="800px" src="https://user-images.githubusercontent.com/59770136/120483974-e6e08180-c3b2-11eb-8927-c2cb30459ca2.png"></img>
 
 ## Hierarchie
-Op ons eerdere design hadden we de feedback gekregen dat de hierarchie / focal points in het design niet de juiste elementen naar voren brachten. Wij hebben daardoor de interface versimpeld en beperkt tot 2 knoppen, een afbeelding en een progress-bar. Door het gebruik van verschillende tinten binnen 1 kleur kun je makkelijk aanduiden wat er belangrijk is op de pagina. Zo zijn de button en de tekst de donkerste kleur paars op de pagina waardoor ze meer opvallen.
+Op ons eerdere design hadden we de feedback gekregen dat de hierarchie / focal points in het design niet de juiste elementen naar voren brachten. Wij hebben daardoor de interface versimpeld en beperkt tot 2 knoppen, een afbeelding en een progress-bar. Door het gebruik van verschillende tinten binnen 1 kleur kun je makkelijk aanduiden wat er belangrijk is op de pagina. Zo zijn de button en de tekst de donkerste kleuren op de pagina waardoor ze meer opvallen. Het kruisje en de progress-bar zijn een lichtere tint paars waardoor ze meer in de achtergrond vallen.

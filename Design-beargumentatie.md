@@ -3,8 +3,9 @@
 
 Bij kleurenpallet hebben wij een focus gelegd op speelse kleuren die niet te druk zijn voor de gebruiker. Met dit pallet is in gedachte gehouden dat de doelgroep bestaat uit een brede leeftijdsgroep die zich snel ontwikkeld (4-7 jaar), en snel iets voor jongere leeftijden kinderachtig vind. Deze kleuren zoeken daarom een balans tussen speels, overzichtelijk en toepasselijk op de hele doelgroep.
 
-Verder geven verschillende 
+Verder geven verschillende kleuren een verschillende categorie oefening aan. Qua uiterlijk kunnen verschillende oefeningen namelijk op elkaar lijken, en aangezien je van de doelgroep niet kunt verwachten dat ze Nederlands kunnen lezen leek het ons handig om verschillende soorten oefeningen met een kleur aan te duiden.
 
 ## Feedback
+Bij het design hebben we ook een focus gelegd op de feedback. Om aan te duiden dat de app naar jouw stem aan het luisteren blijft de spreek knop ingedrukt, veranderd het icoon naar een oor en toont de app een animatie rond de knop die aanduid dat hij luistert. 
 
 ## Hierarchie

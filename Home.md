@@ -12,5 +12,5 @@
 4. ### [Job Stories](https://github.com/MarvinMichel/prapla/wiki/Job-Stories)
 5. ### [Text to Speech](https://github.com/MarvinMichel/prapla/wiki/Text-to-Speech)
 6. ### [Databases](https://github.com/MarvinMichel/prapla/wiki/Databases)
-    - ** [MongoDB]() **
-    - ** [Firebase]() **
+    - **[Firebase](https://github.com/MarvinMichel/prapla/wiki/Databases#firebase)**
+    - **[MongoDB](https://github.com/MarvinMichel/prapla/wiki/Databases#mongodb)**

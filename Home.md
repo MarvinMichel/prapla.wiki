@@ -6,8 +6,8 @@
         - [Requirements-list](https://github.com/MarvinMichel/prapla/wiki/Debriefing#requirements-list-moscow)
     - **[Planning](https://github.com/MarvinMichel/prapla/wiki/Debriefing#planning)**
 2. ### [Privacy Research](https://github.com/MarvinMichel/prapla/wiki/Privacy-Research)
-    - **[Web Speech API](https://github.com/MarvinMichel/prapla/wiki/Privacy-Research#web-speech-api)**
-    - **[Deepspeech & Commonvoice](https://github.com/MarvinMichel/prapla/wiki/Privacy-Research#mozilla-common-voice--deep-speech)**
+    - **[Speech-to-text](https://github.com/MarvinMichel/prapla/wiki/Privacy-Research#speech-to-text)**
+    - **[Database](https://github.com/MarvinMichel/prapla/wiki/Privacy-Research#database)**
 3. ### [Design Research](https://github.com/MarvinMichel/prapla/wiki/Design-for-Kids)
 4. ### [Job Stories](https://github.com/MarvinMichel/prapla/wiki/Job-Stories)
-5. ### [Text to Speech](https://github.com/MarvinMichel/prapla/wiki/Text-to-Speech)       
+5. ### [Text to Speech](https://github.com/MarvinMichel/prapla/wiki/Text-to-Speech)

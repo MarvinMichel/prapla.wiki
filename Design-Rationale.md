@@ -17,7 +17,6 @@
     - [Database](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#database)
     - [Cloudinary](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#cloudinary)
     - [Moduleren](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#moduleren)
-- [Conclusie ofzo]()
 
 # Debriefing
 **Applicatie:** Praatje-Plaatje(PraPla) <br />

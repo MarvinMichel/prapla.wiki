@@ -3,7 +3,7 @@
 ### Mixins
 
 Snel merkten we dat het een beetje onoverzichtelijk werd in de index.js.
-We vonden een concept van Nuxt genaamd Mixins. Een Mixin is een module waarin je props en methods kan plaatsen die je vervolgens door heel je applicatie heen kan gebruiken.
+We vonden een concept van Vue genaamd Mixins. Een Mixin is een module waarin je props en methods kan plaatsen die je vervolgens door heel je applicatie heen kan gebruiken.
 We vonden het handig om een Speech Mixin, een Recognition Mixin en een Login Mixin te maken.
 
 ```jsx

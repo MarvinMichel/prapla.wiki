@@ -12,6 +12,6 @@
   - [Code]()
     - [Nuxt](https://github.com/MarvinMichel/prapla/wiki/Nuxt)
     - [MongoDB](https://github.com/MarvinMichel/prapla/wiki/MongoDB)
-    - [Cloudinary]()
+    - [Cloudinary](https://github.com/MarvinMichel/prapla/wiki/Cloudinary)
 - [Conclusie ofzo]()
 

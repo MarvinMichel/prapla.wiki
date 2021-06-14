@@ -11,7 +11,7 @@
     - [Iteratie 1](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#)
     - [Iteratie 2](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#)
   - [Code](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#code)
-    - [Nuxt](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#waarom-nuxt?)
+    - [Nuxt](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#waarom-nuxt)
     - [Database](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#database)
     - [Cloudinary](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#cloudinary)
     - [Moduleren](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#moduleren)

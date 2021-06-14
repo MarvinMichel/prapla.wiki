@@ -13,5 +13,6 @@
     - [Vue]()
     - [Nuxt]()
     - [MongoDB]()
+    - [Cloudinary]()
 - [Conclusie ofzo]()
 

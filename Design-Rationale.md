@@ -13,11 +13,12 @@
     - [Negatief](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#feedback-op-onjuiste-antwoorden)
     - [Iconen](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#feedback-door-gebruik-icoon)
   - [Focal points](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#focal-points)
-  - [Code](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#code)
-    - [Nuxt](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#waarom-nuxt)
-    - [Database](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#database)
-    - [Cloudinary](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#cloudinary)
-    - [Moduleren](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#moduleren)
+- [Code](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#code)
+  - [Nuxt](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#waarom-nuxt)
+  - [Database](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#database)
+  - [Cloudinary](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#cloudinary)
+  - [Moduleren](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#moduleren)
+  - [Auth](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#auth)
 
 # Debriefing
 **Applicatie:** Praatje-Plaatje(PraPla) <br />
@@ -336,4 +337,54 @@ const Exercise = mongoose.model('exerciseModel', exerciseSchema)
 export default Exercise
 ```
 
-Zoals je hierboven kunt zien hebben we drie nieuwe properties toegevoegd. CorrectAnswer, Images en Question. Dit zijn unieke properties die alleen van toepassing zijn op de visuele opdracht. Als deze missen, kunnen we er vanuit gaan dat het een spraak opdracht is.
+Zoals je hierboven kunt zien hebben we drie nieuwe properties toegevoegd. CorrectAnswer, Images en Question. Dit zijn unieke properties die alleen van toepassing zijn op de visuele opdracht. Als deze missen, kunnen we er vanuit gaan dat het een spraakopdracht is.
+
+## Auth
+De applicatie werkt met authenticatie. Kinderen krijgen een geheim woord van de lerares waarmee ze kunnen inloggen. Als de gebruiker is ingelogd worden ze doorgestuurd naar de indexpagina waar ze de oefeningen kunnen doen. Eenmaal ingelogd moeten ze ook niet meer op de inlogpagina terecht kunnen komen. Andersom mogen ze de app dus ook niet in als ze niet zijn ingelogd.
+
+Deze functionaliteit hebben we toegevoegd door middel van Nuxt-auth, een plugin van Nuxt die redirection en authenticatie mogelijk maakt. De plugin heeft een method genaamd `loginWith()`. Deze method gebruikt een strategie die je zelf kunt configureren met Nuxt. In ons geval gebruiken we een local strategie. Dit houd in dat we met een 'lokale' node-server de authenticatie afhandelen. Eerder kon je al zien hoe dit afgehandelt werd door een zelfgemaakte API endpoint. De data die we ophalen is het gesproken woord van de gebruiker. In de login Mixin halen we deze op en sturen die mee naar de API eindpoint '/auth'. Die kijkt vervolgens in de database en krijgt een 401 error als de gebruiker niet bekend is, of het gebruikers object als die wel bekend is.
+```js
+try {
+  // Use local login strategy for auth
+  const { data: user } = await this.$auth.loginWith('local', {
+    data: {
+      secret: speechResult
+    }
+  })
+  this.$auth.setUser(user)
+  this.speak(`Welkom, ${user.name.firstname}`)
+} catch (err) {
+    this.speak(`Helaas herken ik: ${speechResult}, niet`)
+    document.body.style.background = 'var(--cl-orange-100)'
+}
+```
+
+Met NuxtServerInit en de nuxt store kunnen we bijhouden of er is ingelogd en door wie. Op deze manier kunnen we de state van de gebruiker door de hele app gebruiken.
+```js
+export const getters = {
+  isAuthenticated(state) {
+    return state.auth.loggedIn
+  },
+  
+  loggedInUser(state) {
+    return state.auth.user
+  }
+}
+
+export const actions = {
+  async nuxtServerInit({ commit }, { req }) {
+    if (req.session.user) {
+      this.$auth.setUser(req.session.user)
+    }
+  }
+}
+```
+
+Nuxt-auth registreert de authenticatie afhandeling als een middleware via de configuratie. Bij de inlogpagina willen we echter een andere middleware gebruiken. Deze pagina registreren we daarom als een 'guest'. Via deze custom middleware halen we de state van het auth object op. Als de gebruiker daar is ingelogd mogen we de gebruiken doorsturen naar de homepagina met oefeningen.
+```js
+export default function ({ store, redirect }) {
+  if (store.state.auth.loggedIn) {
+    return redirect('/')
+  }
+}
+```

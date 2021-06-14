@@ -37,5 +37,3 @@ Kort gezegd zijn dus de belangrijke punten in het design:
 - Simpele interactie
 - Lidwoord duidelijk
 - Kruisje klein
-
-## Verbeterpunten 

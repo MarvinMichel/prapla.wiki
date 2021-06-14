@@ -2,7 +2,7 @@
 
 - [Probleem definitie]()
 - [Assignment]()
-  - [Debriefing]()
+  - [Debriefing](https://github.com/MarvinMichel/prapla/wiki/Debriefing)
   - [Job Stories]()
   - [MoSCoW]()
 - [Oplossing]()

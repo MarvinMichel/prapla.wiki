@@ -3,7 +3,7 @@
 - [Debriefing](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#debriefing)
   - [Opdracht](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#opdracht)
   - [Plan van Aanapak](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#plan-van-aanpak)
-    - [Hoofdvraag](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#hoofdvrag)
+    - [Hoofdvraag](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#hoofdvraag)
     - [Requirements List](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#requirements-list-moscow)
   - [Planning](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#planning)
 - [Oplossing](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#)

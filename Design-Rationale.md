@@ -6,15 +6,15 @@
     - [Hoofdvraag](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#hoofdvrag)
     - [Requirements List](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#requirements-list-moscow)
   - [Planning](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#planning)
-- [Oplossing]()
-  - [Design]()
-    - [Iteratie 1]()
-    - [Iteratie 2]()
-  - [Code]()
-    - [Nuxt](https://github.com/MarvinMichel/prapla/wiki/Nuxt)
-    - [MongoDB](https://github.com/MarvinMichel/prapla/wiki/MongoDB)
-    - [Cloudinary](https://github.com/MarvinMichel/prapla/wiki/Cloudinary)
-    - [Moduleren](https://github.com/MarvinMichel/prapla/wiki/Moduleren)
+- [Oplossing](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#)
+  - [Design](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#)
+    - [Iteratie 1](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#)
+    - [Iteratie 2](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#)
+  - [Code](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#code)
+    - [Nuxt](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#waarom-nuxt?)
+    - [Database](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#database)
+    - [Cloudinary](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#cloudinary)
+    - [Moduleren](https://github.com/MarvinMichel/prapla/wiki/Design-Rationale#moduleren)
 - [Conclusie ofzo]()
 
 # Debriefing
@@ -74,3 +74,207 @@ Sprint pitch met opdrachtgever (Yuri)
 
 ***Elke vrijdag, 13:30***
 Code review en code merging
+
+# Code
+
+## Waarom Nuxt?
+Vue runt eigenlijk altijd op de clientside. Het grootste verschil met Nuxt is dat Nuxt ook server-side rendering kan uitvoeren. Met server-side rendering kun je sneller alle data vanaf de server aan de client laten zien. Meestal hebben servers een beter internet dan je gebruiker. Hierdoor laad de pagina over het algemeen sneller.
+
+Nuxt bied ook een overzichtelijk structuur aan. Dit houdt in dat je de applicatie makkelijk zou kunnen uitbreiden naar een groter project.
+
+Met Nuxt kun je ook sneller een prototype in elkaar zetten. Het bied automatische routing aan, en opties om dit uit te breiden via eventuele server-middlewares. Je hoeft bijvoorbeeld ook niet je componenten te importeren, dat doet Nuxt automatisch voor je op basis van de bestandsnamen.
+
+In het kort, Nuxt heeft al veel voorgeschreven functies die het de codeurs gemakkelijk maakt om een prototype in elkaar te zetten, die ook nog eens schaalbaar en overzichtelijk is. Als je niet het wiel opnieuw wilt uitvinden, kun je beter Nuxt gebruiken. Anders maak je het jezelf erg lastig.
+
+## Database
+De database wordt gebruikt om oefeningen en gebruiker in op te slaan. Omdat NoSQL over het algemeen betere prestaties levert en goedkoper is in gebruik dan SQL databases maken we hier gebruik van. De twee beste opties hiervoor zijn Firebase en MongoDB, maar wij hebben gekozen voor de laatstgenoemde vanwege privacy redenenen.
+
+Omdat Nuxt een front-end framework is, kunnen we geen node schrijven en hierdoor ook niet direct een verbinding maken met MongoDB. Hiervoor heeft Nuxt een oplossing in de vorm van server-middleware. Dit zijn kleine modules die kunnen functioneren als API endpoints. Hier kun je wel node schrijven en data sturen naar de front-end kant. In de directory `server-middleware` in de root van het project kun je alle server-side code vinden, opgesplitst in routes, mongoose models, een database connectie en een main bestand.
+
+Omdat we op voorhand al models van onze objecten wilde gebruiken hebben we gekozen voor het gebruik van Mongoose. Hiermee creëren we ook een connectie met onze database.
+
+```js
+import mongoose from 'mongoose'
+import dotenv from 'dotenv'
+dotenv.config()
+
+// Setup the database connection
+mongoose.connect(process.env.DB_URL, {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+})
+const db = mongoose.connection
+
+db.on('error', console.error.bind(console, 'Can\' connect to database:'))
+db.once('open', () => {
+  console.log('MongoDB is connected!')
+})
+
+export default db
+```
+
+De URL van de database bevat een username en password voor de connectie. Hierdoor gebruiken we `dotenv` om deze voor het publiek te verbergen. Vervolgens maken we een connectie met de database en loggen we een message naar de console om te communiceren of de connectie is gelukt. Vervolgens exporteren we de database, zodat we deze kunnen gebruiken door de rest van de server en de connectie wordt gemaakt op het moment dat de server begint te draaien.
+
+De models die je in de gelijknamige directory kunt vinden dienen als een voorbeeld van objecten. We kunnen ze echter ook gebruiken als collectie om in te zoeken. Dit maakt het in de API endpoints makkelijker om onderscheid te maken tussen oefeningen en gebruikers. In de auth route gebruiken we bijvoorbeeld de `User` model om te zoeken naar het wachtwoord wat de gebruiker heeft ingesproken om hier vervolgens de authenticatie mee te regelen.
+```js
+import { Router } from 'express'
+import User from '../models/User'
+
+const router = Router()
+
+router.post('/', async (req, res) => {
+  // Controleer of de gebruiker bestaat
+  const user = await User.findById(req.body.secret)
+  if (!user) {
+    // Stuur een authenticatie error als user niet bestaat in database
+    res.status(401).send({ 'error': 'User not found!' })
+  } else {
+    // Gebruik cookie-sessions om authenticatie te regelen na page-refresh
+    req.session.user = user
+    res.json(user)
+  }
+})
+
+export default router
+```
+
+## Cloudinary
+We hadden de keuze om de afbeeldingen van de woorden in het object in de database op te slaan. Maar dit zou de werking van de app complexer maken dan nodig. Over het algemeen is het lastig om afbeeldingen op te slaan met NoSQL, omdat JSON en BSON geen afbeeldingen kunnen vasthouden. Een oplossing zou een url zijn die we opslaan in het object en die gebruiken als `src` van de image. Maar we hebben gekozen om de afbeeldingen op te slaan op Cloudinary. Dit beperkt de ruimte die de app zou innemen bij de hosting ruimte en zorgt ervoor dat de bundle van de app klein blijft.
+
+De URL naar de cloudinary API endpoint hebben we opgeslagen in het `dotenv` bestand en gebruiken we als baseURL van de images. De naam van de afbeelding is precies hetzelfde als het woord (inclusief lidwoord en spatie), waardoor we simpelweg het woord kunnen gebruiken om de juist URL te vormen voor de image. Alle afbeeldingen zijn SVG's, om het bestand zo klein mogelijk te houden en scherp op iedere grootte.
+```vue
+<template>
+  <section>
+    <img
+      :src="`${baseUrl}${word}.svg`"
+      @click="speak(word, .7)"
+    />
+    ...
+  </section>
+</template>
+
+<script>
+  data() {
+    return {
+      baseUrl: process.env.CLOUDINARY_BASE_URL,
+      ...
+    },
+    ...
+  }
+</script>
+```
+
+## Moduleren
+
+### Mixins
+
+Snel merkten we dat het een beetje onoverzichtelijk werd in de index.js.
+We vonden een concept van Vue genaamd Mixins. Een Mixin is een module waarin je props en methods kan plaatsen die je vervolgens door heel je applicatie heen kan gebruiken.
+We vonden het handig om een Speech Mixin, een Recognition Mixin en een Login Mixin te maken, zodat we een goed overzicht hadden van alle gelinkte functies.
+
+```jsx
+if (!Vue.recognition) {
+  Vue.recognition = true
+  Vue.mixin({
+    data() {
+      return {
+        recognition: null,
+        isRecording: false
+      }
+    },
+    methods: {
+      buildRecognition () {
+        ...
+      },
+      onUserSpeechEnd() {
+        ...
+      },
+      startSpeech() {
+        ...
+      },
+      onResult(event) {
+        ...
+      }
+    }
+  })
+}
+```
+
+Functies zoals buildRecogniton en startSpeech kunnen we nu gebruiken op elke pagina in de applicatie.
+
+### Buttons
+
+Eerst hadden we een RecordingButton Component. Met dit component kon je alleen een record-button toevoegen op je pagina.
+Omdat het hierdoor niet veel gebruikt kon worden in de applicatie besloten we hiervan een globale button van te maken.
+
+```jsx
+<RecordButton 
+      :isRecording="isRecording"
+      :startSpeech="startSpeech" 
+/>
+```
+
+In de record button geven wij twee functies mee, isRecording en startSpeech. Om hier een globale knop van te maken moeten er een aantal nieuwe properties bij komen. De eerste nieuwe property moet aangeven wat voor icoon de knop bevat. De tweede property moet aangeven wat voor click-event er op de knop moet gelinkt worden. De derde property moet aangeven of de knop ingedrukt kan worden of niet (disabled state) en als laatste moeten we nog een class doorgeven om een animatie te starten.
+
+```jsx
+<GlobalButton
+        :clickEvent="setClickEvent"
+        :buttonIcon="setButtonIcon()"
+        :class="isRecording ? 'listen' : ''"
+        :disabled="isRecording"
+/>
+```
+
+Om het icoon neer te zetten van de button hebben we een functie geschreven. Het probleem met deze functie is dat de if else statement steeds langer en onoverzichtelijker werd. Het leek ons daarom verstandig om dit wat duidelijker neer te zetten.
+
+```jsx
+if (!this.word.correct && !this.isRecording) {
+    this.buttonIcon = '/icons/Microphone.svg'
+} else if (!this.word.correct && this.isRecording) {
+    this.buttonIcon = '/icons/Listen.svg'
+} else {
+    this.buttonIcon = '/icons/Next.svg'
+}
+```
+
+Het leek ons handig om een array aan te maken met alle iconen. Achter elk icoon zetten we een functie die true of false kan zijn. De value die niet false is, returnen we naar de button.
+
+```jsx
+setButtonIcon() {
+      const icons = {
+        '/icons/Ear.svg': this.isRecording,
+        '/icons/Next.svg': this.targetPhrase.tries === 1 && this.targetPhrase.correctAnswer || this.targetPhrase.correct || this.targetPhrase.tries === 2,
+        '/icons/Microphone.svg': this.targetPhrase.word && !this.targetPhrase.correct,
+        '/icons/Check.svg': this.targetPhrase.correctAnswer
+      }
+      
+      for(const [key, value] of Object.entries(icons)) {
+        if (value !== false && value && value !== undefined) return key;
+      }
+    },
+```
+
+### Exercises
+
+Eerst hadden we bedacht om twee modellen te creëren, één voor de spraakopdrachten en één voor de visuele opdracht. Na deze modellen te hebben vergeleken kwamen we tot de conclusie dat dit makkelijk één model kan worden. We zorgden ervoor dat er in het parent-level een level property kwam, waarmee we kunnen aangeven welk niveau de oefening is.
+
+```jsx
+import mongoose from 'mongoose'
+
+const exerciseSchema = new mongoose.Schema({
+  phrases: [{
+    correct: Boolean,
+    tries: Number,
+    correctAnswer: String, // NEW
+    word: String,
+    images: Array, // NEW
+    question: String // NEW
+  }],
+}, { collection: 'exercises' })
+
+const Exercise = mongoose.model('exerciseModel', exerciseSchema)
+
+export default Exercise
+```
+
+Zoals je hierboven kunt zien hebben we drie nieuwe properties toegevoegd. CorrectAnswer, Images en Question. Dit zijn unieke properties die alleen van toepassing zijn op de visuele opdracht. Als deze missen, kunnen we er vanuit gaan dat het een spraak opdracht is.

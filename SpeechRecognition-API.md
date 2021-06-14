@@ -86,3 +86,5 @@ onResult(event) {
 ```
 
 Tot slot hebben we een method nodig om de Web Speech API mee aan te roepen. Dit is de `startSpeech` method. Hier zetten we `isRecording` op `true` en definiëren we het woord dat uitgesproken moet worden door het kind met `targetPhrase`. Vervolgens starten we de API en verwijderen we eventuele aanpassingen aan de feedback status van hiervoor.
+
+Je vind de volledige code [hier](https://github.com/MarvinMichel/prapla/blob/a1b414d002813700d2a218d484d3a4919a0e2c7d/plugins/recognition.js)
